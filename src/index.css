@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* Cute mobile-first theme */
+:root {
+  --cute-500: #ff5c8a;
+  --cute-300: #ffb3d0;
+}
+
+body {
+  @apply min-h-screen bg-[linear-gradient(180deg,#fffaf6_0%,#ffe7d6_50%,#fff0f3_100%)] p-4;
+  font-family:
+    "Baloo 2",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial;
+}
+
+.card {
+  @apply relative z-10 w-full max-w-md mx-auto rounded-3xl bg-white/80 p-6 shadow-2xl backdrop-blur-sm;
+}
+
+.title {
+  font-family: "Pacifico", cursive;
+  font-size: 2.25rem;
+  color: #ff5c8a;
+  margin: 0;
+}
+
+.subtitle {
+  color: #ff6f97;
+  font-weight: 600;
+}
+
+.cute-heart {
+  display: block;
+  margin: 0 auto;
+  width: 140px;
+  height: 140px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.btn-yes {
+  @apply flex-1 rounded-2xl bg-gradient-to-r from-cute-300 to-cute-500 text-white py-3 text-lg font-bold shadow-lg;
+}
+
+.btn-no {
+  @apply flex-1 rounded-2xl bg-white/90 text-pink-600 py-3 text-lg font-semibold border border-pink-200;
+}
+
+/* Make buttons full width stacked on small screens */
+@media (max-width: 480px) {
+  .actions {
+    flex-direction: column;
+  }
+  .cute-heart {
+    width: 120px;
+    height: 120px;
+  }
+  .title {
+    font-size: 2rem;
+  }
+}
+
+/* floating tiny hearts */
+.floating-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+@keyframes floatTiny {
+  from {
+    transform: translateY(6px) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(-50px) scale(1);
+    opacity: 1;
+  }
+}
+.floating-hearts svg {
+  position: absolute;
+  animation: floatTiny 5s ease-in-out infinite;
+}
+
+/* end cute theme */
+
+/* :root {
+    font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+
+    color-scheme: light dark;
+    color: rgba(255, 255, 255, 0.87);
+    background-color: #242424;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    font-weight: 500;
+    color: #646cff;
+    text-decoration: inherit;
+}
+a:hover {
+    color: #535bf2;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    place-items: center;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+h1 {
+    font-size: 3.2em;
+    line-height: 1.1;
+}
+
+button {
+    border-radius: 8px;
+    border: 1px solid transparent;
+    padding: 0.6em 1.2em;
+    font-size: 1em;
+    font-weight: 500;
+    font-family: inherit;
+    background-color: #1a1a1a;
+    cursor: pointer;
+    transition: border-color 0.25s;
+}
+button:hover {
+    border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+    outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+    :root {
+        color: #213547;
+        background-color: #ffffff;
+    }
+    a:hover {
+        color: #747bff;
+    }
+    button {
+        background-color: #f9f9f9;
+    }
+} */
